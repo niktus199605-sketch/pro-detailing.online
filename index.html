@@ -50,10 +50,7 @@
   .success h3 { font-size: 22px; margin: 10px 0 8px; }
   .success p { color: #c8cdd6; margin-bottom: 16px; }
 
-  .hero { background: linear-gradient(rgba(15,17,21,.78), rgba(15,17,21,.9)), url('fon-detailing.jpg') center/cover no-repeat; }
-
   .about p { color: #c8cdd6; margin-bottom: 14px; }
-  .about-photo { width: 100%; max-width: 320px; border-radius: 16px; display: block; margin: 4px 0 18px; border: 1px solid #262c38; }
   .stats { display: flex; gap: 12px; margin-top: 20px; }
   .stat { flex: 1; background: #161a22; border: 1px solid #262c38; border-radius: 14px; padding: 14px; text-align: center; }
   .stat b { display: block; font-size: 20px; color: #f5a623; }
@@ -68,12 +65,38 @@
   footer a { color: #f5a623; text-decoration: none; font-weight: 700; font-size: 18px; display: inline-block; margin-bottom: 6px; }
 
   .fab { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: calc(100% - 40px); max-width: 640px; z-index: 50; }
+
+  /* HERO: фон на весь экран */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 0;
+    background: linear-gradient(180deg, rgba(15,17,21,.55) 0%, rgba(15,17,21,.75) 60%, #0f1115 100%),
+                url('fon-detailing.jpg') center / cover no-repeat;
+  }
+  .hero h1 { text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  .hero .sub { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+
+  /* Фото мастера справа от текста */
+  .about-grid { display: flex; gap: 22px; align-items: flex-start; }
+  .about-text { flex: 1; }
+  .master-photo {
+    width: 220px; max-width: 40%;
+    border-radius: 14px;
+    border: 1px solid #2a2f3a;
+    flex-shrink: 0;
+  }
+  @media (max-width: 560px) {
+    .about-grid { flex-direction: column; }
+    .master-photo { width: 100%; max-width: 320px; }
+  }
 </style>
 </head>
 <body>
 
-<div class="hero">
-<header class="container">
+<header class="container hero">
   <div class="tagline">Защита кузова плёнкой · Краснодар</div>
   <h1>Оклейка автомобиля плёнкой, которая сохранит кузов как новый</h1>
   <p class="sub">Защитная и цветная плёнка от сколов, царапин и реагентов. Работаю лично — без посредников и наценок.</p>
@@ -85,7 +108,6 @@
     <li>✓ Работаю в боксе</li>
   </ul>
 </header>
-</div>
 
 <section class="container" id="quiz">
   <h2>Узнайте стоимость за 1 минуту</h2>
@@ -142,7 +164,8 @@
 
 <section class="container about">
   <h2>Привет! Я — Дима 👋</h2>
-  <img src="photo-master.jpg" alt="Дмитрий — мастер по оклейке автомобилей плёнкой, Краснодар" class="about-photo">
+  <div class="about-grid">
+  <div class="about-text">
   <p>10 лет оклеиваю автомобили — от городских кроссоверов до коммерческого транспорта. Каждую машину делаю лично, как для себя.</p>
   <p>Работаю в чистом боксе: пыль и грязь не остаются под плёнкой, кромки заворачиваю аккуратно, без «соплей» и пузырей.</p>
   <p>🛡 Гарантия на весь срок эксплуатации плёнки. Отслоилось, пошло пузырями, помутнело — переделаю по гарантии. Письменно.</p>
@@ -150,6 +173,9 @@
     <div class="stat"><b>10</b><span>лет опыта</span></div>
     <div class="stat"><b>500+</b><span>автомобилей оклеено</span></div>
     <div class="stat"><b>∞</b><span>гарантия на плёнку</span></div>
+  </div>
+  </div>
+  <img class="master-photo" src="photo-master.jpg" alt="Мастер Дмитрий — оклейка автомобилей плёнкой">
   </div>
 </section>
 
