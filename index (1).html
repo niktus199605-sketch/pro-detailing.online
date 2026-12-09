@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оклейка авто плёнкой в Краснодаре | ПОЛИУРЕТАН, АНТИГРАВИЙ, ЦВЕТ</title>
+<!-- ЗАМЕНИ: заголовок страницы выше -->
+<!-- МЕТРИКА СЮДА: вставьте код счётчика Яндекс Метрики под эту строку -->
+
+<style>
+  :root{
+    --bg:#111214; --card:#1b1d21; --line:#2a2d33;
+    --accent:#F5A623; --text:#f2f2f2; --muted:#9aa0a8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.55;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  h2{font-size:30px;margin-bottom:18px}
+  .muted{color:var(--muted)}
+  section{padding:70px 0}
+  .btn{
+    display:inline-block;background:var(--accent);color:#111;
+    font-weight:700;padding:15px 32px;border-radius:10px;
+    text-decoration:none;border:none;font-size:17px;cursor:pointer;
+  }
+  .btn:hover{filter:brightness(1.1)}
+
+  /* ---- Первый экран с фото вашего бокса ---- */
+  .hero{
+    min-height:92vh;display:flex;align-items:center;position:relative;
+    background:url('fon-detailing.jpg') center/cover no-repeat, #111214;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,11,13,.72),rgba(10,11,13,.55) 45%,rgba(10,11,13,.92));
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{font-size:44px;line-height:1.15;max-width:720px;margin-bottom:16px}
+  .hero p{font-size:20px;color:#e6e6e6;max-width:560px;margin-bottom:28px}
+  .stars{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    padding:8px 16px;border-radius:999px;margin-bottom:24px;color:#fff;font-size:15px}
+
+  /* ---- Квиз ---- */
+  .quiz-card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px;max-width:640px;margin:0 auto}
+  .quiz-step{display:none}
+  .quiz-step.active{display:block}
+  .quiz-step h3{font-size:22px;margin-bottom:18px}
+  .quiz-opts{display:flex;flex-direction:column;gap:10px}
+  .quiz-opts button{
+    text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--line);
+    padding:14px 18px;border-radius:10px;font-size:16px;cursor:pointer
+  }
+  .quiz-opts button:hover{border-color:var(--accent)}
+  .quiz-opts button.sel{border-color:var(--accent);background:#241d10}
+  .quiz input{
+    width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);
+    padding:14px;border-radius:10px;font-size:16px;margin-bottom:12px
+  }
+  .quiz-nav{display:flex;gap:10px;margin-top:18px}
+  .quiz-nav .back{background:none;color:var(--muted);border:none;cursor:pointer;font-size:15px}
+  .quiz-err{color:#ff7b72;font-size:14px;min-height:20px;margin-top:8px}
+  .quiz-done{text-align:center;display:none}
+  .quiz-done h3{margin-bottom:10px}
+
+  /* ---- Остальные блоки ---- */
+  .about-flex{display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+  .about-flex img{max-width:380px;width:100%;border-radius:14px}
+  .facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:24px}
+  .facts div strong{display:block;font-size:26px;color:var(--accent)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .card .price{color:var(--accent);font-weight:700;font-size:20px;margin-top:8px}
+  .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .works img{width:100%;border-radius:12px;display:block}
+  .review{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .review .who{color:var(--muted);margin-top:10px;font-size:14px}
+  .review .st{color:var(--accent);letter-spacing:2px}
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted)}
+
+  @media(max-width:640px){
+    .hero h1{font-size:30px}
+    h2{font-size:24px}
+    .quiz-card{padding:24px 18px}
+    section{padding:50px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+<header class="hero">
+  <div class="wrap">
+    <!-- ЗАМЕНИ: рейтинг возьмите реальный с вашей карточки Яндекса -->
+    <div class="stars">★ 4.9 на Яндекс Картах</div>
+    <h1>Оклейка авто плёнкой под ключ в Краснодаре</h1>
+    <!-- ЗАМЕНИ: подзаголовок -->
+    <p>Без переплат посредникам — вы платите только за плёнку и работу мастера. Расчёт по фото за 15 минут.</p>
+    <a class="btn" href="#quiz">Рассчитать стоимость</a>
+  </div>
+</header>
+
+<!-- ============ КВИЗ (заявка) ============ -->
+<section id="quiz">
+  <div class="wrap">
+    <h2>Рассчитайте стоимость за 30 секунд</h2>
+    <div class="quiz-card">
+      <form class="quiz" id="quizForm" novalidate>
+
+        <div class="quiz-step active" data-step="0">
+          <h3>Марка и модель авто</h3>
+          <input type="text" id="q_car" placeholder="Например: Toyota Camry 2022" required>
+          <div class="quiz-nav"><button type="button" class="btn" onclick="next(1)">Далее</button></div>
+        </div>
+
+        <div class="quiz-step" data-step="1">
+          <h3>Что хотите оклеить?</h3>
+          <div class="quiz-opts" data-q="zone">
+            <button type="button">Весь кузов</button>
+            <button type="button">Зоны риска (капот, бампер, фары)</button>
+            <button type="button">Отдельные детали</button>
+          </div>
+          <div class="quiz-nav"><button type="button" class="back" onclick="next(-1)">← Назад</button></div>
+        </div>
+
+        <div class="quiz-step" data-step="2">
+          <h3>Какая плёнка интересует?</h3>
+          <div class="quiz-opts" data-q="film">
+            <button type="button">Полиуретан (защита от сколов)</button>
+            <button type="button">Цветная, смена цвета</button>
+            <button type="button">Хром / карбон</button>
+            <button type="button">Ещё не выбрал — нужна консультация</button>
+          </div>
+          <div class="quiz-nav"><button type="button" class="back" onclick="next(-1)">← Назад</button></div>
+        </div>
+
+        <div class="quiz-step" data-step="3">
+          <h3>Куда прислать расчёт?</h3>
+          <input type="text" id="q_name" placeholder="Ваше имя" required>
+          <input type="tel" id="q_phone" placeholder="Телефон" required>
+          <div class="quiz-opts" data-q="contact">
+            <button type="button">Написать в MAX</button>
+            <button type="button">WhatsApp</button>
+            <button type="button">Позвонить мне</button>
+          </div>
+          <label style="display:block;margin-top:14px;font-size:14px;color:var(--muted)">
+            <input type="checkbox" id="q_agree" required style="width:auto;margin-right:8px">
+            Согласен на обработку персональных данных
+          </label>
+          <div class="quiz-err" id="quizErr"></div>
+          <div class="quiz-nav">
+            <button type="button" class="back" onclick="next(-1)">← Назад</button>
+            <button type="submit" class="btn">Отправить заявку</button>
+          </div>
+        </div>
+
+        <!-- ЗАМЕНИ: экран «Спасибо» — можно написать свой текст -->
+        <div class="quiz-done">
+          <h3>Спасибо! Заявка отправлена</h3>
+          <p class="muted">Посчитаю и напишу вам в течение 15 минут.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЗНАКОМСТВО ============ -->
+<section>
+  <div class="wrap">
+    <h2>Знакомство со мной</h2>
+    <div class="about-flex">
+      <!-- ЗАМЕНИ: фото вы за работой, файл photo-master.jpg рядом с index.html -->
+      <img src="photo-master.jpg" alt="Мастер за работой" onerror="this.style.display='none'">
+      <div>
+        <!-- ЗАМЕНИ: текст о себе -->
+        <p>Меня зовут <b>[Имя]</b>, занимаюсь оклейкой авто в Краснодаре <b>[X] лет</b>.
+        Работаю сам — вы общаетесь напрямую с мастером, который будет клеить ваше авто,
+        без менеджеров и допуслуг, которые вам не нужны.</p>
+        <p style="margin-top:12px">Гарантия на работу — <b>[X] года</b>. Каждый проект показываю
+        в фото до/после.</p>
+        <div class="facts">
+          <!-- ЗАМЕНИ: цифры -->
+          <div><strong>300+</strong><span class="muted">оклеенных авто</span></div>
+          <div><strong>2 года</strong><span class="muted">гарантия</span></div>
+          <div><strong>15 мин</strong><span class="muted">расчёт по фото</span></div>
+          <div><strong>с 2019</strong><span class="muted">года на рынке</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ УСЛУГИ ============ -->
+<section style="background:#141518">
+  <div class="wrap">
+    <h2>Услуги и цены</h2>
+    <div class="cards">
+      <!-- ЗАМЕНИ: ваши цены -->
+      <div class="card"><h3>Полиуретан</h3><p class="muted">Защита от сколов и царапин, глянец и мат</p><div class="price">от [15 000] ₽</div></div>
+      <div class="card"><h3>Цветная плёнка</h3><p class="muted">Смена цвета без перекраса, сотни оттенков</p><div class="price">от [45 000] ₽</div></div>
+      <div class="card"><h3>Хром / карбон</h3><p class="muted">Акценты на детали: зеркала, стойки, вставки</p><div class="price">от [8 000] ₽</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ РАБОТЫ ============ -->
+<section>
+  <div class="wrap">
+    <h2>Мои работы</h2>
+    <div class="works">
+      <!-- ЗАМЕНИ: файлы photo-1..4.jpg рядом с index.html -->
+      <img src="photo-1.jpg" alt="Работа 1" onerror="this.style.display='none'">
+      <img src="photo-2.jpg" alt="Работа 2" onerror="this.style.display='none'">
+      <img src="photo-3.jpg" alt="Работа 3" onerror="this.style.display='none'">
+      <img src="photo-4.jpg" alt="Работа 4" onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<!-- ============ ОТЗЫВЫ ============ -->
+<section style="background:#141518">
+  <div class="wrap">
+    <h2>Отзывы с Яндекс Карт</h2>
+    <div class="cards">
+      <!-- ЗАМЕНИ: тексты ваших отзывов -->
+      <div class="review"><div class="st">★★★★★</div><p>«[Текст отзыва 1]»</p><div class="who">[Имя], [авто] · отзыв с Яндекс Карт</div></div>
+      <div class="review"><div class="st">★★★★★</div><p>«[Текст отзыва 2]»</p><div class="who">[Имя], [авто] · отзыв с Яндекс Карт</div></div>
+      <div class="review"><div class="st">★★★★★</div><p>«[Текст отзыва 3]»</p><div class="who">[Имя], [авто] · отзыв с Яндекс Карт</div></div>
+      <div class="review"><div class="st">★★★★★</div><p>«[Текст отзыва 4]»</p><div class="who">[Имя], [авто] · отзыв с Яндекс Карт</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ФУТЕР ============ -->
+<footer>
+  <div class="wrap">
+    <!-- ЗАМЕНИ: контакты -->
+    <p><b>[Ваше имя]</b> · Оклейка авто в Краснодаре</p>
+    <p style="margin-top:6px">Телефон: <a href="tel:+70000000000" style="color:var(--accent)">+7 (000) 000-00-00</a></p>
+    <p style="margin-top:6px">[Адрес бокса]</p>
+  </div>
+</footer>
+
+<script>
+/* ---- Логика квиза ---- */
+let step = 0, answers = {};
+const steps = document.querySelectorAll('.quiz-step');
+function next(d){
+  const cur = document.querySelector('.quiz-step.active');
+  if(d > 0){
+    if(cur.querySelector('[data-q]')){
+      const sel = cur.querySelector('.sel');
+      if(!sel){ document.getElementById('quizErr').textContent='Выберите вариант'; return; }
+      document.getElementById('quizErr').textContent='';
+      answers[cur.querySelector('[data-q]').dataset.q] = sel.textContent.trim();
+    }
+  }
+  step += d;
+  if(step < 0) step = 0;
+  steps.forEach(s=>s.classList.remove('active'));
+  const target = document.querySelector('.quiz-step[data-step="'+step+'"]');
+  if(target) target.classList.add('active');
+}
+document.querySelectorAll('.quiz-opts button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+  });
+});
+
+/* ---- Отправка заявки на вебхук Альбато ---- */
+document.getElementById('quizForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('q_name').value.trim();
+  const phone = document.getElementById('q_phone').value.trim();
+  if(!name || !phone || !document.getElementById('q_agree').checked){
+    document.getElementById('quizErr').textContent = 'Заполните имя, телефон и согласие';
+    return;
+  }
+  const payload = {
+    name: name,
+    phone: phone,
+    car: document.getElementById('q_car').value.trim(),
+    zone: answers.zone || '',
+    film: answers.film || '',
+    contact: answers.contact || ''
+  };
+  /* ЗАМЕНИ: ВСТАВЬТЕ_ВЕБХУК_АЛЬБАТО_СЮДА — ссылку вебхука между кавычками */
+  const WEBHOOK = 'ВСТАВЬТЕ_ВЕБХУК_АЛЬБАТО_СЮДА';
+  fetch(WEBHOOK, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  }).catch(()=>{});
+  /* ЗАМЕНИ: номер счётчика Метрики вместо 00000000, цель 'lead_sent' */
+  if(typeof ym !== 'undefined'){ ym(00000000,'reachGoal','lead_sent'); }
+  steps.forEach(s=>s.classList.remove('active'));
+  document.querySelector('.quiz-done').style.display = 'block';
+});
+</script>
+</body>
+</html>
