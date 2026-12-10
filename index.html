@@ -48,6 +48,7 @@
   .msgr .opt { text-align: center; margin-bottom: 0; }
   .consent { font-size: 13px; color: #9aa3b0; display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 16px; }
   .consent input { margin-top: 4px; accent-color: #f5a623; }
+  .consent a { color: #c8cdd6; text-decoration: underline; }
 
   .success { text-align: center; padding: 30px 10px; display: none; }
   .success .check { font-size: 44px; }
@@ -129,7 +130,7 @@
         <button class="opt msg" data-msgr="Telegram">Telegram</button>
         <button class="opt msg" data-msgr="WhatsApp">WhatsApp</button>
       </div>
-      <label class="consent"><input type="checkbox" id="consent"><span>Согласен на обработку персональных данных</span></label>
+      <label class="consent"><input type="checkbox" id="consent"><span>Согласен на обработку <a href="/privacy.html" target="_blank">персональных данных</a></span></label>
       <div class="quiz-nav">
         <button class="btn btn-ghost" onclick="goStep(2)">← Назад</button>
         <button class="btn btn-primary" id="submit" disabled>Получить расчёт</button>
@@ -206,6 +207,7 @@ document.querySelectorAll('[data-service]').forEach(b => b.addEventListener('cli
   b.classList.add('selected');
   lead.service = b.dataset.service;
   document.getElementById('next1').disabled = false;
+  if (typeof ym !== 'undefined') { ym(XXXXXXXX, 'reachGoal', 'step1_done'); }
 }));
 document.getElementById('next1').addEventListener('click', () => goStep(2));
 
@@ -215,6 +217,7 @@ document.querySelectorAll('[data-term]').forEach(b => b.addEventListener('click'
   b.classList.add('selected');
   lead.term = b.dataset.term;
   document.getElementById('next2').disabled = false;
+  if (typeof ym !== 'undefined') { ym(XXXXXXXX, 'reachGoal', 'step2_done'); }
 }));
 document.getElementById('next2').addEventListener('click', () => goStep(3));
 
