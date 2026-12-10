@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Оклейка автомобилей плёнкой в Краснодаре — Защита кузова</title>
 <meta name="description" content="Оклейка автомобилей защитной и цветной плёнкой в Краснодаре. 10 лет опыта, гарантия на весь срок эксплуатации, работаю в боксе.">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115000707', 'ym');
+
+    ym(115000707, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115000707" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -123,7 +136,7 @@
 
     <div class="step" data-step="3">
       <div class="q-title">Куда прислать расчёт?</div>
-      <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" inputmode="tel" maxlength="18">
+      <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" inputmode="tel">
       <div class="q-title" style="font-size:16px">Где вам удобно общаться?</div>
       <div class="msgr">
         <button class="opt msg" data-msgr="MAX">MAX</button>
@@ -193,6 +206,11 @@
 
 <script>
 const WEBHOOK_URL = 'https://h.albato.ru/wh/38/1lf1sr8/CSXfkOb2TFftcOWvWaoD_FCw221krsvdTKFOdTnN0rI/';
+const YM_ID = 115000707;
+
+function reachGoal(name) {
+  if (typeof ym !== 'undefined') { ym(YM_ID, 'reachGoal', name); }
+}
 
 const lead = { service: '', term: '', messenger: '' };
 
@@ -207,6 +225,7 @@ document.querySelectorAll('[data-service]').forEach(b => b.addEventListener('cli
   b.classList.add('selected');
   lead.service = b.dataset.service;
   document.getElementById('next1').disabled = false;
+  reachGoal('step1_done');
 }));
 document.getElementById('next1').addEventListener('click', () => goStep(2));
 
@@ -216,6 +235,7 @@ document.querySelectorAll('[data-term]').forEach(b => b.addEventListener('click'
   b.classList.add('selected');
   lead.term = b.dataset.term;
   document.getElementById('next2').disabled = false;
+  reachGoal('step2_done');
 }));
 document.getElementById('next2').addEventListener('click', () => goStep(3));
 
@@ -226,32 +246,30 @@ document.querySelectorAll('[data-msgr]').forEach(b => b.addEventListener('click'
   lead.messenger = b.dataset.msgr;
   checkSubmit();
 }));
-
-// Маска телефона: пользователь печатает цифры — поле само форматирует +7 (XXX) XXX-XX-XX
-const phoneInput = document.getElementById('phone');
-phoneInput.addEventListener('input', () => {
-  let d = phoneInput.value.replace(/\D/g, '');
-  if (d.startsWith('8')) d = '7' + d.slice(1);
-  if (d && d[0] !== '7') d = '7' + d;
-  d = d.slice(0, 11);
-  let out = '';
-  if (d.length) out = '+7';
-  if (d.length > 1) out += ' (' + d.slice(1, 4);
-  if (d.length >= 4) out += ')';
-  if (d.length > 4) out += ' ' + d.slice(4, 7);
-  if (d.length > 7) out += '-' + d.slice(7, 9);
-  if (d.length > 9) out += '-' + d.slice(9, 11);
-  phoneInput.value = out;
-  checkSubmit();
-});
-
+document.getElementById('phone').addEventListener('input', formatPhone);
 document.getElementById('consent').addEventListener('change', checkSubmit);
 
+// Маска телефона +7 (XXX) XXX-XX-XX
+function formatPhone() {
+  const input = document.getElementById('phone');
+  let digits = input.value.replace(/\D/g, '');
+  if (digits.length > 0 && digits[0] === '8') digits = '7' + digits.slice(1);
+  if (digits.length > 0 && digits[0] !== '7') digits = '7' + digits;
+  digits = digits.slice(0, 11);
+  let out = '';
+  if (digits.length > 0) out = '+7';
+  if (digits.length > 1) out += ' (' + digits.slice(1, 4);
+  if (digits.length >= 4) out += ')';
+  if (digits.length > 4) out += ' ' + digits.slice(4, 7);
+  if (digits.length > 7) out += '-' + digits.slice(7, 9);
+  if (digits.length > 9) out += '-' + digits.slice(9, 11);
+  input.value = out;
+  checkSubmit();
+}
+
 function checkSubmit() {
-  const digits = phoneInput.value.replace(/\D/g, '');
-  // полный номер РФ: 11 цифр, начинается с 7, код города не 0/8
-  const phoneOk = digits.length === 11 && digits[0] === '7' && digits[1] !== '0' && digits[1] !== '8';
-  document.getElementById('submit').disabled = !(phoneOk && lead.messenger && document.getElementById('consent').checked);
+  const phone = document.getElementById('phone').value.replace(/\D/g, '');
+  document.getElementById('submit').disabled = !(phone.length === 11 && lead.messenger && document.getElementById('consent').checked);
 }
 
 document.getElementById('submit').addEventListener('click', async () => {
@@ -261,7 +279,7 @@ document.getElementById('submit').addEventListener('click', async () => {
   const data = {
     service: lead.service,
     term: lead.term,
-    phone: phoneInput.value.trim(),
+    phone: document.getElementById('phone').value.trim(),
     messenger: lead.messenger,
     utm: window.location.search,
     page_url: window.location.href.split('?')[0]
@@ -272,7 +290,7 @@ document.getElementById('submit').addEventListener('click', async () => {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams(data).toString()
     });
-    if (typeof ym !== 'undefined') { ym(XXXXXXXX, 'reachGoal', 'lead_sent'); }
+    reachGoal('lead_sent');
     document.querySelectorAll('.step').forEach(s => s.style.display = 'none');
     document.getElementById('success').style.display = 'block';
   } catch (e) {
